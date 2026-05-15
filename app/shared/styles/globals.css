@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --fundo: 226 232 240;
+    --superficie: 244 247 250;
+    --elevada: 235 240 246;
+    --texto: 15 23 42;
+    --texto-suave: 51 65 85;
+    --muted: 100 116 139;
+    --destaque: 59 130 246;
+    --destaque-suave: 96 165 250;
+    --gradiente-de: 59 130 246;
+    --gradiente-para: 129 140 248;
+    --borda: 203 213 225;
+  }
+
+  .dark {
+    --fundo: 4 8 18;
+    --superficie: 11 18 34;
+    --elevada: 14 22 40;
+    --texto: 241 245 249;
+    --texto-suave: 186 196 215;
+    --muted: 130 140 160;
+    --destaque: 96 165 250;
+    --destaque-suave: 147 197 253;
+    --gradiente-de: 59 130 246;
+    --gradiente-para: 129 140 248;
+    --borda: 26 36 58;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-fundo text-texto font-sans antialiased;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body {
+      cursor: none;
+    }
+  }
+
+  ::selection {
+    @apply bg-destaque/30 text-texto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-fundo;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-borda rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-destaque;
+  }
+}
+
+@layer components {
+  .marca-secao {
+    @apply font-mono text-xs uppercase tracking-[0.3em] text-destaque;
+  }
+
+  .numero-secao {
+    @apply font-mono text-sm text-muted;
+  }
+
+  .titulo-heading {
+    @apply font-sans text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl;
+  }
+
+  .gradiente-destaque {
+    background-image: linear-gradient(135deg,
+      rgb(var(--gradiente-de)) 0%,
+      rgb(var(--gradiente-para)) 100%);
+  }
+
+  .texto-gradiente {
+    background-image: linear-gradient(135deg,
+      rgb(var(--gradiente-de)) 0%,
+      rgb(var(--gradiente-para)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
