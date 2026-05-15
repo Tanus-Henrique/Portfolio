@@ -14,16 +14,16 @@ export function Projects() {
   const destaques = projetos.slice(0, LIMITE_PROJETOS);
 
   return (
-    <section id="projetos" className="relative py-32">
+    <section id="projetos" className="relative overflow-clip py-16 sm:py-20 md:py-32">
       <SectionBackground variante="rede-constelacao" rotuloHud="// PROJECTS_GRID.SVG" />
 
-      <div className="relative mx-auto max-w-7xl px-6 md:px-10">
+      <div className="relative mx-auto max-w-7xl px-3 sm:px-6 md:px-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
-          className="grid grid-cols-12 items-end gap-8"
+          className="grid grid-cols-12 items-end gap-x-0 gap-y-6 md:gap-8"
         >
           <div className="col-span-12 md:col-span-8">
             <div className="mb-5 flex items-center gap-3">
@@ -33,7 +33,7 @@ export function Projects() {
             </div>
             <h2 className="titulo-heading text-texto">
               Soluções reais,
-              <br />
+              <br className="hidden sm:inline" />{' '}
               resultados <span className="texto-gradiente">reais.</span>
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-texto-suave md:text-lg">

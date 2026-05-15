@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 
-export type VarianteFundo =
+type VarianteFundo =
   | 'orbital-canto'
   | 'linhas-temporais'
   | 'rede-constelacao'
@@ -11,17 +11,19 @@ interface SectionBackgroundProps {
   rotuloHud?: string;
 }
 
-// Fundo decorativo de seção com 4 variantes visuais ecoando o hero.
+// Fundo decorativo de seção; suaviza em telas pequenas para não competir com o conteúdo.
 export function SectionBackground({
   variante,
   rotuloHud
 }: SectionBackgroundProps) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {variante === 'orbital-canto' && <FundoOrbitalCanto />}
-      {variante === 'linhas-temporais' && <FundoLinhasTemporais />}
-      {variante === 'rede-constelacao' && <FundoRedeConstelacao />}
-      {variante === 'eco-do-hero' && <FundoEcoDoHero />}
+      <div className="absolute inset-0 opacity-40 sm:opacity-60 md:opacity-100">
+        {variante === 'orbital-canto' && <FundoOrbitalCanto />}
+        {variante === 'linhas-temporais' && <FundoLinhasTemporais />}
+        {variante === 'rede-constelacao' && <FundoRedeConstelacao />}
+        {variante === 'eco-do-hero' && <FundoEcoDoHero />}
+      </div>
 
       {rotuloHud && <RotuloHud texto={rotuloHud} />}
     </div>
@@ -85,15 +87,15 @@ interface GlowRadialProps {
 }
 
 // Brilho radial difuso para profundidade ambiental.
-function GlowRadial({ posicao, cor, tamanho = 480, opacidade = 0.22 }: GlowRadialProps) {
-  const corCss = cor === 'azul' ? '96,165,250' : '129,140,248';
+function GlowRadial({ posicao, cor, tamanho = 480, opacidade = 0.28 }: GlowRadialProps) {
+  const varCor = cor === 'azul' ? '--destaque' : '--deco-indigo';
   return (
     <div
       className={`absolute rounded-full ${posicao}`}
       style={{
         width: tamanho,
         height: tamanho,
-        background: `radial-gradient(circle, rgba(${corCss},${opacidade}) 0%, transparent 65%)`,
+        background: `radial-gradient(circle, rgb(var(${varCor}) / ${opacidade}) 0%, transparent 65%)`,
         filter: 'blur(70px)'
       }}
     />
@@ -120,7 +122,7 @@ function FundoOrbitalCanto() {
           cy={0}
           r={150}
           fill="none"
-          stroke="rgba(96,165,250,0.35)"
+          stroke="rgb(var(--destaque) / 0.4)"
           strokeWidth={1}
           strokeDasharray="3 6"
         />
@@ -129,7 +131,7 @@ function FundoOrbitalCanto() {
           cy={0}
           r={100}
           fill="none"
-          stroke="rgba(96,165,250,0.45)"
+          stroke="rgb(var(--destaque) / 0.5)"
           strokeWidth={1}
         />
         <g style={{ animation: 'girar 60s linear infinite' }}>
@@ -139,11 +141,11 @@ function FundoOrbitalCanto() {
             rx={180}
             ry={70}
             fill="none"
-            stroke="rgba(147,197,253,0.4)"
+            stroke="rgb(var(--destaque-suave) / 0.45)"
             strokeWidth={1}
             transform="rotate(-20)"
           />
-          <circle cx={-180} cy={0} r={5} fill="rgba(147,197,253,1)" transform="rotate(-20)" />
+          <circle cx={-180} cy={0} r={5} fill="rgb(var(--destaque-suave))" transform="rotate(-20)" />
         </g>
       </motion.svg>
 
@@ -173,7 +175,7 @@ function FundoLinhasTemporais() {
           style={{
             left: `${posicaoEsquerda}%`,
             background:
-              'linear-gradient(to bottom, transparent 0%, rgba(96,165,250,0.18) 50%, transparent 100%)'
+              'linear-gradient(to bottom, transparent 0%, rgb(var(--destaque) / 0.22) 50%, transparent 100%)'
           }}
         />
       ))}
@@ -195,7 +197,7 @@ function FundoLinhasTemporais() {
         viewport={{ once: true }}
         transition={{ duration: 1 }}
         className="absolute left-[14%] top-[50%] h-2 w-2 rounded-full bg-destaque"
-        style={{ boxShadow: '0 0 14px rgba(96,165,250,0.9), 0 0 28px rgba(96,165,250,0.5)' }}
+        style={{ boxShadow: '0 0 14px rgb(var(--destaque) / 0.95), 0 0 28px rgb(var(--destaque) / 0.55)' }}
       />
       <motion.span
         initial={{ opacity: 0, scale: 0.4 }}
@@ -203,7 +205,7 @@ function FundoLinhasTemporais() {
         viewport={{ once: true }}
         transition={{ duration: 1, delay: 0.3 }}
         className="absolute right-[18%] top-[28%] h-2 w-2 rounded-full bg-indigo-400"
-        style={{ boxShadow: '0 0 14px rgba(165,180,252,0.9), 0 0 28px rgba(165,180,252,0.5)' }}
+        style={{ boxShadow: '0 0 14px rgb(var(--deco-indigo-claro) / 0.95), 0 0 28px rgb(var(--deco-indigo-claro) / 0.55)' }}
       />
       <motion.span
         initial={{ opacity: 0, scale: 0.4 }}
@@ -211,7 +213,7 @@ function FundoLinhasTemporais() {
         viewport={{ once: true }}
         transition={{ duration: 1, delay: 0.6 }}
         className="absolute left-[50%] bottom-[18%] h-1.5 w-1.5 rounded-full bg-destaque-suave"
-        style={{ boxShadow: '0 0 12px rgba(147,197,253,0.9)' }}
+        style={{ boxShadow: '0 0 12px rgb(var(--destaque-suave) / 0.95)' }}
       />
 
       <CantosHud />
@@ -252,8 +254,8 @@ function FundoRedeConstelacao() {
       >
         <defs>
           <radialGradient id="haloRede" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="rgba(147,197,253,0.9)" />
-            <stop offset="100%" stopColor="rgba(96,165,250,0)" />
+            <stop offset="0%" stopColor="rgb(var(--destaque-suave) / 0.95)" />
+            <stop offset="100%" stopColor="transparent" />
           </radialGradient>
         </defs>
 
@@ -264,7 +266,7 @@ function FundoRedeConstelacao() {
             y1={nos[de].y}
             x2={nos[para].x}
             y2={nos[para].y}
-            stroke="rgba(96,165,250,0.35)"
+            stroke="rgb(var(--destaque) / 0.4)"
             strokeWidth={1}
             strokeDasharray="3 4"
             initial={{ pathLength: 0 }}
@@ -288,7 +290,7 @@ function FundoRedeConstelacao() {
               cx={no.x}
               cy={no.y}
               r={indice % 3 === 0 ? 4 : 3}
-              fill={indice % 3 === 0 ? 'rgba(165,180,252,1)' : 'rgba(147,197,253,1)'}
+              fill={indice % 3 === 0 ? 'rgb(var(--deco-indigo-claro))' : 'rgb(var(--destaque-suave))'}
             />
           </g>
         ))}
@@ -303,7 +305,7 @@ function FundoRedeConstelacao() {
           <polygon
             points="0,-18 15.6,-9 15.6,9 0,18 -15.6,9 -15.6,-9"
             fill="none"
-            stroke="rgba(96,165,250,0.7)"
+            stroke="rgb(var(--destaque) / 0.75)"
             strokeWidth={1}
           />
         </svg>
@@ -332,9 +334,9 @@ function FundoEcoDoHero() {
       >
         <defs>
           <radialGradient id="haloEco" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="rgba(147,197,253,1)" />
-            <stop offset="40%" stopColor="rgba(96,165,250,0.6)" />
-            <stop offset="100%" stopColor="rgba(96,165,250,0)" />
+            <stop offset="0%" stopColor="rgb(var(--destaque-suave))" />
+            <stop offset="40%" stopColor="rgb(var(--destaque) / 0.65)" />
+            <stop offset="100%" stopColor="transparent" />
           </radialGradient>
         </defs>
 
@@ -343,7 +345,7 @@ function FundoEcoDoHero() {
           cy={0}
           r={170}
           fill="none"
-          stroke="rgba(96,165,250,0.35)"
+          stroke="rgb(var(--destaque) / 0.4)"
           strokeWidth={1}
           strokeDasharray="3 6"
         />
@@ -352,7 +354,7 @@ function FundoEcoDoHero() {
           cy={0}
           r={110}
           fill="none"
-          stroke="rgba(96,165,250,0.5)"
+          stroke="rgb(var(--destaque) / 0.55)"
           strokeWidth={1}
         />
 
@@ -363,14 +365,14 @@ function FundoEcoDoHero() {
             rx={200}
             ry={75}
             fill="none"
-            stroke="rgba(147,197,253,0.5)"
+            stroke="rgb(var(--destaque-suave) / 0.55)"
             strokeWidth={1.2}
             transform="rotate(-22)"
           />
           <g transform="rotate(-22)">
             <circle cx={-200} cy={0} r={25} fill="url(#haloEco)" />
-            <circle cx={-200} cy={0} r={5} fill="rgba(255,255,255,1)" />
-            <circle cx={200} cy={0} r={4} fill="rgba(147,197,253,1)" />
+            <circle cx={-200} cy={0} r={5} fill="rgb(var(--texto))" />
+            <circle cx={200} cy={0} r={4} fill="rgb(var(--destaque-suave))" />
           </g>
         </g>
 
@@ -381,7 +383,7 @@ function FundoEcoDoHero() {
             rx={200}
             ry={75}
             fill="none"
-            stroke="rgba(165,180,252,0.4)"
+            stroke="rgb(var(--deco-indigo-claro) / 0.45)"
             strokeWidth={1}
             transform="rotate(22)"
           />
@@ -398,8 +400,8 @@ function FundoEcoDoHero() {
         className="absolute left-[24%] top-[28%] h-2.5 w-2.5"
         style={{
           clipPath: 'polygon(50% 0%, 100% 100%, 0% 100%)',
-          background: 'rgba(147,197,253,0.85)',
-          filter: 'drop-shadow(0 0 10px rgba(147,197,253,0.8))'
+          background: 'rgb(var(--destaque-suave) / 0.9)',
+          filter: 'drop-shadow(0 0 10px rgb(var(--destaque-suave) / 0.85))'
         }}
       />
 

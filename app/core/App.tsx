@@ -10,10 +10,10 @@ import { Contact } from '@/features/contact/Contact';
 // Componente raiz que orquestra todas as seções do portfólio.
 export default function App() {
   return (
-    <div className="min-h-screen bg-fundo text-texto">
+    <div className="min-h-screen overflow-x-clip bg-fundo text-texto">
       <CustomCursor />
       <Navbar />
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
         <About />
         <Experience />

@@ -23,17 +23,17 @@ export function Contact() {
   }
 
   return (
-    <section id="contato" className="relative py-32">
+    <section id="contato" className="relative overflow-clip py-16 sm:py-20 md:py-32">
       <SectionBackground variante="eco-do-hero" rotuloHud="// CONTACT.INIT" />
 
-      <div className="relative mx-auto max-w-7xl px-6 md:px-10">
-        <div className="grid grid-cols-12 gap-10 md:gap-12">
+      <div className="relative mx-auto max-w-7xl px-3 sm:px-6 md:px-10">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-10 md:gap-12">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={containerEscalonado}
-            className="col-span-12 md:col-span-5"
+            className="col-span-12 min-w-0 md:col-span-5"
           >
             <SectionHeader
               numero="05"
@@ -41,7 +41,7 @@ export function Contact() {
               titulo={
                 <>
                   Vamos construir
-                  <br />
+                  <br className="hidden sm:inline" />{' '}
                   algo <span className="texto-gradiente">incrível</span> juntos.
                 </>
               }
@@ -91,9 +91,9 @@ export function Contact() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.6 }}
             onSubmit={aoEnviar}
-            className="col-span-12 space-y-4 rounded-2xl border border-borda bg-superficie/60 p-6 backdrop-blur-sm md:col-span-7 md:p-8"
+            className="col-span-12 space-y-4 rounded-2xl border border-borda bg-superficie/60 p-3 backdrop-blur-sm sm:p-6 md:col-span-7 md:p-8"
           >
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <CampoTexto
                 id="nome"
                 placeholder="Nome"
@@ -125,12 +125,12 @@ export function Contact() {
               rows={6}
               value={mensagem}
               onChange={(evento) => setMensagem(evento.target.value)}
-              className="w-full resize-none rounded-xl border border-borda bg-fundo/40 px-4 py-3 text-texto placeholder:text-muted outline-none transition-colors focus:border-destaque"
+              className="w-full resize-none rounded-xl border border-borda bg-fundo/40 px-3 py-3 text-base text-texto placeholder:text-muted outline-none transition-colors focus:border-destaque sm:px-4"
             />
 
             <button
               type="submit"
-              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl gradiente-destaque px-6 py-4 font-medium text-white shadow-lg shadow-blue-500/30 transition-all hover:shadow-xl hover:shadow-blue-500/40"
+              className="group inline-flex w-full items-center justify-center gap-2 rounded-xl gradiente-destaque px-4 py-3.5 font-medium text-white shadow-lg shadow-blue-500/30 transition-all hover:shadow-xl hover:shadow-blue-500/40 sm:px-6 sm:py-4"
             >
               Enviar Mensagem
               <Send
@@ -163,12 +163,12 @@ function CanalContato({
 }: CanalContatoProps) {
   const conteudo = (
     <>
-      <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-borda transition-colors group-hover:border-destaque group-hover:bg-destaque/10">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-borda transition-colors group-hover:border-destaque group-hover:bg-destaque/10">
         <Icone size={16} />
       </span>
-      <div>
+      <div className="min-w-0 flex-1">
         <p className="text-[10px] uppercase tracking-wider text-muted">{rotulo}</p>
-        <p className="text-sm text-texto transition-colors group-hover:text-destaque">
+        <p className="break-all text-sm text-texto transition-colors group-hover:text-destaque">
           {valor}
         </p>
       </div>
@@ -177,7 +177,7 @@ function CanalContato({
 
   if (!href) {
     return (
-      <div className="flex items-center gap-3 text-texto-suave">{conteudo}</div>
+      <div className="flex items-start gap-3 text-texto-suave">{conteudo}</div>
     );
   }
 
@@ -186,7 +186,7 @@ function CanalContato({
       href={href}
       target={externo ? '_blank' : undefined}
       rel={externo ? 'noopener noreferrer' : undefined}
-      className="group flex items-center gap-3 text-texto-suave transition-colors hover:text-destaque"
+      className="group flex items-start gap-3 text-texto-suave transition-colors hover:text-destaque"
     >
       {conteudo}
     </a>
@@ -219,7 +219,7 @@ function CampoTexto({
       required={obrigatorio}
       value={valor}
       onChange={(evento) => aoMudar(evento.target.value)}
-      className="w-full rounded-xl border border-borda bg-fundo/40 px-4 py-3 text-texto placeholder:text-muted outline-none transition-colors focus:border-destaque"
+      className="w-full rounded-xl border border-borda bg-fundo/40 px-3 py-3 text-base text-texto placeholder:text-muted outline-none transition-colors focus:border-destaque sm:px-4"
     />
   );
 }

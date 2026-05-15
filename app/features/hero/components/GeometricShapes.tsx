@@ -33,7 +33,10 @@ export function GeometricShapes() {
     <div className="pointer-events-none absolute right-0 top-0 hidden h-full w-[58vw] items-center justify-center overflow-visible md:flex">
       <AuraFundo />
 
-      <div ref={refContainer} className="relative h-[640px] w-[640px]">
+      <div
+        ref={refContainer}
+        className="relative h-[640px] w-[640px] origin-center"
+      >
         <AneisConcentricos />
         <SistemaOrbital pulsar={pulsar} proximo={proximo} />
         <NucleoCentralTH onHoverChange={setPulsar} />
@@ -51,7 +54,7 @@ function AuraFundo() {
         className="absolute h-[720px] w-[720px] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(96,165,250,0.22) 0%, rgba(59,130,246,0.08) 40%, transparent 70%)',
+            'radial-gradient(circle, rgb(var(--destaque) / 0.28) 0%, rgb(var(--destaque) / 0.1) 40%, transparent 70%)',
           filter: 'blur(70px)'
         }}
       />
@@ -61,7 +64,7 @@ function AuraFundo() {
         className="absolute h-[460px] w-[460px] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(129,140,248,0.22) 0%, transparent 65%)',
+            'radial-gradient(circle, rgb(var(--deco-indigo) / 0.28) 0%, transparent 65%)',
           filter: 'blur(90px)'
         }}
       />
@@ -79,13 +82,20 @@ function AneisConcentricos() {
       viewBox="-320 -320 640 640"
       className="absolute inset-0 h-full w-full overflow-visible"
     >
-      <circle cx={0} cy={0} r={200} fill="none" stroke="rgba(96,165,250,0.30)" strokeWidth={1} />
+      <circle
+        cx={0}
+        cy={0}
+        r={200}
+        fill="none"
+        stroke="rgb(var(--destaque) / 0.35)"
+        strokeWidth={1}
+      />
       <circle
         cx={0}
         cy={0}
         r={150}
         fill="none"
-        stroke="rgba(96,165,250,0.45)"
+        stroke="rgb(var(--destaque) / 0.5)"
         strokeWidth={1}
         strokeDasharray="3 6"
       />
@@ -94,7 +104,7 @@ function AneisConcentricos() {
         cy={0}
         r={108}
         fill="none"
-        stroke="rgba(96,165,250,0.55)"
+        stroke="rgb(var(--destaque) / 0.6)"
         strokeWidth={1}
         strokeDasharray="2 5"
       />
@@ -120,9 +130,9 @@ function SistemaOrbital({ pulsar, proximo }: SistemaOrbitalProps) {
     >
       <defs>
         <radialGradient id="haloPonto" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(147,197,253,1)" />
-          <stop offset="40%" stopColor="rgba(96,165,250,0.6)" />
-          <stop offset="100%" stopColor="rgba(96,165,250,0)" />
+          <stop offset="0%" stopColor="rgb(var(--destaque-suave))" />
+          <stop offset="40%" stopColor="rgb(var(--destaque) / 0.65)" />
+          <stop offset="100%" stopColor="rgb(var(--destaque) / 0)" />
         </radialGradient>
 
         <filter id="brilhoForte" x="-50%" y="-50%" width="200%" height="200%">
@@ -138,7 +148,7 @@ function SistemaOrbital({ pulsar, proximo }: SistemaOrbitalProps) {
         rx={295}
         ry={108}
         rotacao={-25}
-        cor="rgba(147,197,253,0.55)"
+        cor="rgb(var(--destaque-suave) / 0.6)"
         velocidadeBase={10}
         velocidadeProximo={70}
         planetas={[
@@ -153,7 +163,7 @@ function SistemaOrbital({ pulsar, proximo }: SistemaOrbitalProps) {
         rx={285}
         ry={100}
         rotacao={25}
-        cor="rgba(165,180,252,0.5)"
+        cor="rgb(var(--deco-indigo-claro) / 0.55)"
         velocidadeBase={-8}
         velocidadeProximo={-60}
         planetas={[
@@ -169,7 +179,7 @@ function SistemaOrbital({ pulsar, proximo }: SistemaOrbitalProps) {
         rx={245}
         ry={245}
         rotacao={0}
-        cor="rgba(96,165,250,0.32)"
+        cor="rgb(var(--destaque) / 0.4)"
         velocidadeBase={14}
         velocidadeProximo={90}
         planetas={[
@@ -297,7 +307,7 @@ function Planeta({
       <motion.circle
         cx={x}
         cy={y}
-        fill={principal ? 'rgba(255,255,255,1)' : 'rgba(147,197,253,1)'}
+        fill={principal ? 'rgb(var(--texto))' : 'rgb(var(--destaque-suave))'}
         filter="url(#brilhoForte)"
         animate={{ r: pulsar ? raio * 1.4 : raio }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -320,7 +330,7 @@ function NucleoCentralTH({ onHoverChange }: NucleoCentralTHProps) {
         className="absolute h-full w-full rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(96,165,250,0.4) 0%, transparent 60%)'
+            'radial-gradient(circle, rgb(var(--destaque) / 0.45) 0%, transparent 60%)'
         }}
       />
       <motion.span
@@ -347,7 +357,7 @@ function NucleoCentralTH({ onHoverChange }: NucleoCentralTHProps) {
           background:
             'radial-gradient(circle, rgb(var(--superficie) / 0.85) 0%, rgb(var(--fundo) / 0.95) 70%, rgb(var(--fundo)) 100%)',
           boxShadow:
-            '0 0 60px rgba(96,165,250,0.45), inset 0 0 40px rgba(96,165,250,0.25), inset 0 0 0 1px rgba(96,165,250,0.45)'
+            '0 0 60px rgb(var(--destaque) / 0.5), inset 0 0 40px rgb(var(--destaque) / 0.3), inset 0 0 0 1px rgb(var(--destaque) / 0.5)'
         }}
       >
         <motion.span
@@ -356,7 +366,7 @@ function NucleoCentralTH({ onHoverChange }: NucleoCentralTHProps) {
           className="relative font-mono text-4xl font-extrabold tracking-tight texto-gradiente transition-transform duration-500 group-hover:scale-110"
           style={{
             filter:
-              'drop-shadow(0 0 14px rgba(96,165,250,0.9)) drop-shadow(0 0 28px rgba(129,140,248,0.5))'
+              'drop-shadow(0 0 14px rgb(var(--destaque) / 0.95)) drop-shadow(0 0 28px rgb(var(--deco-indigo) / 0.55))'
           }}
         >
           TH
@@ -366,7 +376,7 @@ function NucleoCentralTH({ onHoverChange }: NucleoCentralTHProps) {
           className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           style={{
             boxShadow:
-              '0 0 100px rgba(96,165,250,0.7), inset 0 0 60px rgba(129,140,248,0.4), inset 0 0 0 2px rgba(96,165,250,0.7)'
+              '0 0 100px rgb(var(--destaque) / 0.75), inset 0 0 60px rgb(var(--deco-indigo) / 0.45), inset 0 0 0 2px rgb(var(--destaque) / 0.75)'
           }}
         />
 

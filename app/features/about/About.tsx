@@ -67,18 +67,18 @@ export function About() {
   }
 
   return (
-    <section id="sobre" className="relative py-32">
+    <section id="sobre" className="relative overflow-clip py-16 sm:py-20 md:py-32">
       <SectionBackground variante="orbital-canto" rotuloHud="// SOBRE_MIM.MD" />
 
-      <div className="relative mx-auto max-w-7xl px-6 md:px-10">
-        <div className="grid grid-cols-12 gap-10 md:gap-12">
-          <div className="col-span-12 md:col-span-5">
+      <div className="relative mx-auto max-w-7xl px-3 sm:px-6 md:px-10">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-10 md:gap-12">
+          <div className="col-span-12 min-w-0 md:col-span-5">
             <SectionHeader
               numero="02"
               tag="SOBRE MIM"
               titulo={
                 <>
-                  Propósito e<br />
+                  Propósito e<br className="hidden sm:inline" />{' '}
                   <span className="texto-gradiente">trajetória.</span>
                 </>
               }
@@ -93,7 +93,7 @@ export function About() {
                 <span className="block font-mono text-[10px] uppercase tracking-[0.3em] text-destaque">
                   [ PROPÓSITO ]
                 </span>
-                <div className="mt-3 space-y-3 text-base leading-relaxed text-texto-suave md:text-lg">
+                <div className="mt-3 space-y-3 text-sm leading-relaxed text-texto-suave sm:text-base md:text-lg">
                   <p>{INFO_PESSOAL.proposito}</p>
                   <p>{INFO_PESSOAL.propositoTecnico}</p>
                 </div>
@@ -103,7 +103,7 @@ export function About() {
                 <span className="block font-mono text-[10px] uppercase tracking-[0.3em] text-destaque">
                   [ TRAJETÓRIA ]
                 </span>
-                <div className="mt-3 space-y-3 text-base leading-relaxed text-texto-suave md:text-lg">
+                <div className="mt-3 space-y-3 text-sm leading-relaxed text-texto-suave sm:text-base md:text-lg">
                   <p>{INFO_PESSOAL.trajetoria}</p>
                   <p>{INFO_PESSOAL.trajetoriaExtra}</p>
                 </div>
@@ -116,7 +116,7 @@ export function About() {
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
             variants={containerEscalonado}
-            className="col-span-12 md:col-span-7"
+            className="col-span-12 min-w-0 md:col-span-7"
           >
             <GridPaginado
               rotulo="[ STACK & HABILIDADES ]"
@@ -198,9 +198,9 @@ function GridPaginado<T>({
       <AnimatePresence mode="wait">
         <motion.div
           key={pagina}
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -30 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: 0.35 }}
           className={`grid gap-3 ${classeColunas}`}
         >
@@ -232,7 +232,7 @@ function ControlesPaginacao({ pagina, total, aoMudar }: ControlesPaginacaoProps)
       <button
         onClick={anterior}
         aria-label="Página anterior"
-        className="flex h-8 w-8 items-center justify-center rounded-full border border-borda text-texto-suave transition-colors hover:border-destaque hover:text-destaque"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-borda text-texto-suave transition-colors hover:border-destaque hover:text-destaque sm:h-8 sm:w-8"
       >
         <ChevronLeft size={14} />
       </button>
@@ -243,7 +243,7 @@ function ControlesPaginacao({ pagina, total, aoMudar }: ControlesPaginacaoProps)
             key={indice}
             onClick={() => aoMudar(indice)}
             aria-label={`Ir para página ${indice + 1}`}
-            className={`h-1.5 rounded-full transition-all ${
+            className={`relative h-1.5 rounded-full transition-all before:absolute before:inset-x-0 before:-inset-y-3 before:content-[''] ${
               indice === pagina ? 'w-6 bg-destaque' : 'w-1.5 bg-borda'
             }`}
           />
@@ -253,7 +253,7 @@ function ControlesPaginacao({ pagina, total, aoMudar }: ControlesPaginacaoProps)
       <button
         onClick={proximo}
         aria-label="Próxima página"
-        className="flex h-8 w-8 items-center justify-center rounded-full border border-borda text-texto-suave transition-colors hover:border-destaque hover:text-destaque"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-borda text-texto-suave transition-colors hover:border-destaque hover:text-destaque sm:h-8 sm:w-8"
       >
         <ChevronRight size={14} />
       </button>
@@ -274,32 +274,32 @@ function CategoriaSkillCard({ categoria }: CategoriaSkillCardProps) {
   return (
     <motion.article
       variants={fadeInSubindo}
-      className="flex h-full flex-col rounded-2xl border border-borda bg-superficie/60 p-5 backdrop-blur-sm"
+      className="flex h-full w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-borda bg-superficie/60 p-3 backdrop-blur-sm sm:p-5"
     >
-      <header className="mb-4 flex min-h-[44px] items-center gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-destaque/10 text-destaque">
+      <header className="mb-4 flex min-h-[44px] min-w-0 items-center gap-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-destaque/10 text-destaque sm:h-10 sm:w-10">
           <Icone size={18} strokeWidth={1.8} />
         </div>
-        <h3 className="text-sm font-semibold leading-tight text-texto">
+        <h3 className="min-w-0 break-words text-sm font-semibold leading-tight text-texto">
           {titulo}
         </h3>
       </header>
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex min-w-0 flex-wrap gap-1.5">
         {visiveis.map((tag) => (
           <span
             key={tag}
-            className="rounded-md border border-borda bg-elevada/60 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-texto-suave"
+            className="max-w-full break-words rounded-md border border-borda bg-elevada/60 px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-texto-suave sm:px-2.5"
           >
             {tag}
           </span>
         ))}
         {restantes > 0 && (
           <span
-            className="rounded-md border border-destaque/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-destaque"
+            className="rounded-md border border-destaque/60 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-destaque sm:px-2.5"
             style={{
               background:
-                'linear-gradient(135deg, rgba(96,165,250,0.18) 0%, rgba(129,140,248,0.14) 100%)'
+                'linear-gradient(135deg, rgb(var(--destaque) / 0.2) 0%, rgb(var(--deco-indigo) / 0.16) 100%)'
             }}
           >
             +{restantes}
@@ -323,18 +323,18 @@ function FormacaoCard({ formacao }: FormacaoCardProps) {
   return (
     <motion.article
       variants={fadeInSubindo}
-      className="flex h-full items-start gap-4 rounded-2xl border border-borda bg-superficie/60 p-5 backdrop-blur-sm"
+      className="flex h-full w-full min-w-0 items-start gap-3 overflow-hidden rounded-2xl border border-borda bg-superficie/60 p-3 backdrop-blur-sm sm:gap-4 sm:p-5"
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-destaque/10 text-destaque">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-destaque/10 text-destaque sm:h-10 sm:w-10">
         <GraduationCap size={18} strokeWidth={1.8} />
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <h3 className="text-sm font-semibold leading-tight text-texto">
+        <h3 className="break-words text-sm font-semibold leading-tight text-texto">
           {formacao.titulo}
         </h3>
-        <p className="text-xs text-texto-suave">{formacao.instituicao}</p>
-        <span className="mt-1 inline-block w-fit rounded-md border border-destaque/40 bg-destaque/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-destaque">
+        <p className="break-words text-xs text-texto-suave">{formacao.instituicao}</p>
+        <span className="mt-1 inline-block w-fit max-w-full rounded-md border border-destaque/40 bg-destaque/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.15em] text-destaque">
           {formacao.periodo}
         </span>
       </div>

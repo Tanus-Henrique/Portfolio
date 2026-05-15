@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Project } from '@/shared/models/Project';
 import { buscarRepositorios } from '@/shared/services/githubService';
+import { PROJETOS_FALLBACK } from '@/shared/utils/projetosFallback';
 
 interface EstadoProjetos {
   projetos: Project[];
@@ -8,7 +9,7 @@ interface EstadoProjetos {
   erro: string | null;
 }
 
-// Busca e gerencia o estado dos projetos do GitHub.
+// Busca projetos do GitHub; usa fallback mockado quando a API falha.
 export function useGithubProjects(usuario: string): EstadoProjetos {
   const [estado, setEstado] = useState<EstadoProjetos>({
     projetos: [],
@@ -25,11 +26,14 @@ export function useGithubProjects(usuario: string): EstadoProjetos {
         if (!cancelado) {
           setEstado({ projetos: dados, carregando: false, erro: null });
         }
-      } catch (excecao) {
+      } catch (_excecao) {
         if (!cancelado) {
-          const mensagem =
-            excecao instanceof Error ? excecao.message : 'Erro desconhecido.';
-          setEstado({ projetos: [], carregando: false, erro: mensagem });
+          // Mantém UX ao falhar (sem rede/firewall/rate-limit) com dados de exemplo.
+          setEstado({
+            projetos: PROJETOS_FALLBACK,
+            carregando: false,
+            erro: null
+          });
         }
       }
     }

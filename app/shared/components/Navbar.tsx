@@ -28,9 +28,25 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', aoRolar);
   }, []);
 
-  function navegarPara(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  function rolarParaTopo() {
     setMenuAberto(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function navegarPara(evento: React.MouseEvent, id: string) {
+    evento.preventDefault();
+    setMenuAberto(false);
+    requestAnimationFrame(() => {
+      const elemento = document.getElementById(id);
+      if (!elemento) return;
+      const deslocamento = 80;
+      const destino = Math.max(
+        0,
+        elemento.getBoundingClientRect().top + window.scrollY - deslocamento
+      );
+      window.scrollTo({ top: destino, behavior: 'smooth' });
+      window.history.replaceState(null, '', `#${id}`);
+    });
   }
 
   return (
@@ -44,9 +60,9 @@ export function Navbar() {
           : 'bg-transparent'
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-4 sm:px-6 sm:py-5 md:px-10">
         <button
-          onClick={() => navegarPara('inicio')}
+          onClick={rolarParaTopo}
           className="font-mono text-lg font-bold text-texto transition-colors hover:text-destaque"
         >
           <span className="text-destaque">&lt;</span>
@@ -57,8 +73,9 @@ export function Navbar() {
         <ul className="hidden gap-10 md:flex">
           {SECOES_NAV.slice(1).map((secao) => (
             <li key={secao.id}>
-              <button
-                onClick={() => navegarPara(secao.id)}
+              <a
+                href={`#${secao.id}`}
+                onClick={(evento) => navegarPara(evento, secao.id)}
                 className={`relative text-sm uppercase tracking-wider transition-colors ${
                   secaoAtiva === secao.id
                     ? 'text-destaque'
@@ -72,7 +89,7 @@ export function Navbar() {
                     className="absolute -bottom-1.5 left-0 right-0 h-px bg-destaque"
                   />
                 )}
-              </button>
+              </a>
             </li>
           ))}
         </ul>
@@ -99,13 +116,14 @@ export function Navbar() {
           >
             {SECOES_NAV.slice(1).map((secao) => (
               <li key={secao.id}>
-                <button
-                  onClick={() => navegarPara(secao.id)}
+                <a
+                  href={`#${secao.id}`}
+                  onClick={(evento) => navegarPara(evento, secao.id)}
                   className="flex w-full items-center gap-4 px-6 py-4 text-left text-texto-suave transition-colors hover:bg-superficie hover:text-destaque"
                 >
                   <span className="numero-secao">{secao.numero}</span>
                   <span>{secao.rotulo}</span>
-                </button>
+                </a>
               </li>
             ))}
           </motion.ul>

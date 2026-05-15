@@ -30,16 +30,16 @@ export function SectionHeader({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-100px' }}
       transition={{ duration: 0.6 }}
-      className="max-w-md"
+      className="w-full min-w-0 max-w-md"
     >
       <div className="mb-6 flex items-center gap-3">
         <span className="font-mono text-sm text-muted">{numero}</span>
         <span className="text-muted">—</span>
         <span className="marca-secao">{tag}</span>
       </div>
-      <h2 className="titulo-heading text-texto">{titulo}</h2>
+      <h2 className="titulo-heading break-words text-texto">{titulo}</h2>
       {descricao && (
-        <p className="mt-6 text-base leading-relaxed text-texto-suave md:text-lg">
+        <p className="mt-6 break-words text-base leading-relaxed text-texto-suave md:text-lg">
           {descricao}
         </p>
       )}

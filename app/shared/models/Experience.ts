@@ -7,5 +7,6 @@ export interface Experience {
   descricao: string;
   tecnologias: string[];
   atual: boolean;
+  conquistas?: string[];
   logo?: string;
 }

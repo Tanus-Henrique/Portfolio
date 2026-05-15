@@ -8,19 +8,19 @@ import { ExperienceCard } from '@/features/experience/components/ExperienceCard'
 // Seção de experiência com timeline vertical e cards de cada marco.
 export function Experience() {
   return (
-    <section id="experiencia" className="relative py-32">
+    <section id="experiencia" className="relative overflow-clip py-16 sm:py-20 md:py-32">
       <SectionBackground variante="linhas-temporais" rotuloHud="[ TIMELINE.SYS ]" />
 
-      <div className="relative mx-auto max-w-7xl px-6 md:px-10">
-        <div className="grid grid-cols-12 gap-10 md:gap-12">
-          <div className="col-span-12 md:col-span-5">
+      <div className="relative mx-auto max-w-7xl px-3 sm:px-6 md:px-10">
+        <div className="grid grid-cols-12 gap-x-0 gap-y-10 md:gap-12">
+          <div className="col-span-12 min-w-0 md:col-span-5">
             <SectionHeader
               numero="03"
               tag="EXPERIÊNCIA"
               titulo={
                 <>
                   Trajetória
-                  <br />
+                  <br className="hidden sm:inline" />{' '}
                   de <span className="texto-gradiente">impacto.</span>
                 </>
               }
@@ -28,16 +28,16 @@ export function Experience() {
             />
           </div>
 
-          <div className="relative col-span-12 md:col-span-7">
+          <div className="relative col-span-12 min-w-0 md:col-span-7">
             <motion.span
               initial={{ scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1, ease: 'easeOut' }}
-              className="absolute left-3 top-2 hidden h-[calc(100%-1rem)] w-px origin-top md:block"
+              className="absolute left-1.5 top-2 h-[calc(100%-1rem)] w-px origin-top sm:left-2 md:left-3"
               style={{
                 background:
-                  'linear-gradient(to bottom, rgba(96,165,250,0.6) 0%, rgba(129,140,248,0.4) 50%, transparent 100%)'
+                  'linear-gradient(to bottom, rgb(var(--destaque) / 0.65) 0%, rgb(var(--deco-indigo) / 0.45) 50%, transparent 100%)'
               }}
             />
 
@@ -46,7 +46,7 @@ export function Experience() {
               whileInView="visible"
               viewport={{ once: true, margin: '-80px' }}
               variants={containerEscalonado}
-              className="space-y-8 md:pl-16"
+              className="space-y-8 pl-7 sm:pl-10 md:pl-16"
             >
               {EXPERIENCIAS.map((exp) => (
                 <motion.li key={exp.id} variants={fadeInSubindo} className="relative">
@@ -69,15 +69,15 @@ interface MarcoTimelineProps {
 // Bolinha de marco da timeline; pulsa quando é a experiência atual.
 function MarcoTimeline({ atual }: MarcoTimelineProps) {
   return (
-    <span className="absolute -left-[58px] top-9 hidden h-5 w-5 items-center justify-center md:flex">
+    <span className="absolute -left-[26px] top-7 flex h-4 w-4 items-center justify-center sm:-left-[36px] sm:top-8 md:-left-[58px] md:top-9 md:h-5 md:w-5">
       {atual && (
         <span className="absolute inline-flex h-full w-full animate-pulso-suave rounded-full bg-destaque" />
       )}
       <span
-        className="relative inline-flex h-3.5 w-3.5 rounded-full bg-destaque ring-4 ring-fundo"
+        className="relative inline-flex h-2.5 w-2.5 rounded-full bg-destaque ring-2 ring-fundo sm:h-3 sm:w-3 sm:ring-[3px] md:h-3.5 md:w-3.5 md:ring-4"
         style={{
           boxShadow:
-            '0 0 14px rgba(96,165,250,0.9), 0 0 28px rgba(96,165,250,0.4)'
+            '0 0 14px rgb(var(--destaque) / 0.95), 0 0 28px rgb(var(--destaque) / 0.45)'
         }}
       />
     </span>
